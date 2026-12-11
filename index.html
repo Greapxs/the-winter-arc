@@ -125,7 +125,7 @@ function installRoyalTreasury(){
  const definitions=[
  {id:"home",name:"The Stronghold",label:"Renta y básicos",icon:"♜",color:"#d8b879",limits:[9000,9000],subs:[["rent","Renta"],["food","Despensa"],["utilities","Servicios básicos"]]},
  {id:"comms",name:"The Communication Tower",label:"Internet y telefonía",icon:"⚑",color:"#a9d4e9",limits:[5112.42,5112.42],subs:[["internet","Internet · izzi / Megacable"],["att","AT&T · planes, equipos y seguros"],["other","Otros"]]},
- {id:"pacts",name:"The Guild of Pacts",label:"Suscripciones y membresías",icon:"▤",color:"#bea7e3",limits:[2413.25,2413.25],subs:[["gym","Smart Fit"],["chatgpt","ChatGPT"],["spotify","Spotify"],["youtube","YouTube"],["prime","Amazon Prime"],["sports","Suscripciones deportivas"],["x","X Premium"],["icloud","iCloud+"],["applephone","AppleCare+ iPhone"],["applebuds","AppleCare+ AirPods"],["other","Otros"]]},
+ {id:"pacts",name:"The Guild of Pacts",label:"Suscripciones y membresías",icon:"▤",color:"#bea7e3",limits:[2359.17,2359.17],subs:[["gym","Smart Fit"],["chatgpt","ChatGPT"],["spotify","Spotify"],["youtube","YouTube"],["prime","Amazon Prime"],["sports","Suscripciones deportivas"],["x","X Premium"],["icloud","iCloud+"],["applephone","AppleCare+ iPhone"],["applebuds","AppleCare+ AirPods"],["other","Otros"]]},
  {id:"leisure",name:"The Merchant’s Quarter",label:"Ocio y tecnología",icon:"❖",color:"#75bca0",limits:[2333.33,2333.33],subs:[["games","Videojuegos"],["skins","Skins y pases de batalla"],["tech","Tecnología y periféricos"],["restaurants","Restaurantes y pedidos"],["outings","Cafeterías, cine y salidas"],["other","Otros gastos de ocio"]]},
  {id:"health",name:"The Healing Sanctuary",label:"Salud, cuidado y transporte",icon:"✚",color:"#e19a9a",limits:[3250,3250],subs:[["medical","Salud y medicamentos"],["barber","Barbería"],["hygiene","Higiene y cuidado personal"],["perfume","Perfumes"],["transport","Transporte"],["life","Seguro de vida"]]}
  ];
@@ -138,7 +138,7 @@ function installRoyalTreasury(){
  ["gym","pacts","gym","Smart Fit Black",700,monthKeys],
  ["chatgpt","pacts","chatgpt","ChatGPT Plus",399,monthKeys],
  ["youtube","pacts","youtube","YouTube Premium",99,monthKeys],
- ["prime","pacts","prime","Amazon Prime",129,monthKeys],
+ ["prime","pacts","prime","Amazon Prime · anual (14 feb)",899,["2027-02"]],
  ["sports","pacts","sports","Suscripciones deportivas · ESPN, Fox Sports y otros",450,monthKeys],
  ["spotify","pacts","spotify","Spotify Student",74,monthKeys],
  ["x","pacts","x","X Premium",150,monthKeys],
@@ -147,7 +147,7 @@ function installRoyalTreasury(){
  ["applebuds","pacts","applebuds","AppleCare+ AirPods",449,["2027-07"]],
  ["applephone","pacts","applephone","AppleCare+ iPhone",3199,["2027-09"]]
  ];
- const annualDefs=[["tech","Tecnología y videojuegos",10000,"leisure",["games","skins","tech"]],["medical","Gastos médicos",15000,"health",["medical"]],["apple","AppleCare+",3648,"pacts",["applephone","applebuds"]],["personal","Cuidado personal",12000,"health",["barber","hygiene","perfume"]]];
+ const annualDefs=[["tech","Tecnología y videojuegos",10000,"leisure",["games","skins","tech"]],["medical","Gastos médicos",15000,"health",["medical"]],["apple","AppleCare+",3648,"pacts",["applephone","applebuds"]],["prime","Amazon Prime",899,"pacts",["prime"]],["personal","Cuidado personal",12000,"health",["barber","hygiene","perfume"]]];
  let selected=monthKeys.includes(today().slice(0,7))?today().slice(0,7):monthKeys[0], editing=null;
  const get=()=>{let v=S.royalTreasury;return v&&typeof v==="object"&&!Array.isArray(v)?v:{}};
  const init=()=>{let v=get();if(!Array.isArray(v.entries))v.entries=[];for(let k of ["budgets","links","annual"])if(!v[k]||typeof v[k]!=="object"||Array.isArray(v[k]))v[k]={};S.royalTreasury=v;return v};
